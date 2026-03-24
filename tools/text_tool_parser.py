@@ -84,7 +84,8 @@ def parse_and_execute_tool(
     if not parsed:
         return f"无法解析工具调用，请输出 JSON 格式：{{\"tool\": \"工具名\", \"input\": {{...}}}}", None
 
-    _, available_functions = convert_tools_to_openai_schema(tools)
+    _converted = convert_tools_to_openai_schema(tools)
+    available_functions = _converted[1]
     result = execute_parsed_tool_call(parsed, available_functions)
     return result, parsed
 

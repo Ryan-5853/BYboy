@@ -1,17 +1,30 @@
 """工具链测试脚本 - 验证各 Agent 所需工具是否可用
 
-用法:
-    python test_tools.py              # 运行全部测试
-    python test_tools.py e2b          # 仅测 E2B
-    python test_tools.py firecrawl    # 仅测 Firecrawl
-    python test_tools.py web_load     # 仅测 web_load（Playwright/Requests）
-    python test_tools.py llm          # 仅测 LLM 连通性
+用法（请在仓库根目录使用虚拟环境里的 Python）:
+    .\\.venv\\Scripts\\python.exe test_tools.py              # 运行全部测试
+    .\\.venv\\Scripts\\python.exe test_tools.py llm          # 仅测 LLM 连通性
+    .\\.venv\\Scripts\\python.exe test_tools.py firecrawl    # 仅测 Firecrawl
+    …
 """
 import sys
 from typing import Callable
 
 from dotenv import load_dotenv
+
 load_dotenv()
+
+try:
+    import pydantic_settings  # noqa: F401 — config.settings 依赖，用于判断是否用了 .venv
+except ImportError:
+    print(
+        "[错误] 当前解释器缺少项目依赖（例如 pydantic-settings），通常是因为用了系统 python 而非 .venv。\n"
+        "请在仓库根目录执行：\n"
+        "  .\\.venv\\Scripts\\python.exe test_tools.py llm\n"
+        "若尚未安装依赖：\n"
+        "  .\\.venv\\Scripts\\pip install -r requirements.txt\n",
+        file=sys.stderr,
+    )
+    raise SystemExit(1)
 
 # 测试用 URL
 TEST_URL = "https://www.example.com"

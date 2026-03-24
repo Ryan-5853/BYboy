@@ -45,12 +45,16 @@ pip install -r requirements.txt
 复制 `.env.example` 为 `.env` 并填写：
 
 ```bash
-# LLM - 使用 PackyAPI 时填写：
-PACKYAPI_API_KEY=your-key
-PACKYAPI_BASE_URL=https://api.packyapi.com/v1
-MODEL=gpt-4o
+# LLM - PackyAPI（详见仓库根目录 .env.example）：
+# Claude 模型：Anthropic 格式，base 不要带 /v1，令牌需选支持 Claude 的分组
+# PACKYAPI_API_KEY=sk-...
+# PACKYAPI_BASE_URL=https://www.packyapi.com
+# MODEL=claude-sonnet-4-5-20250929
+# GPT 兼容模型：base 需含 /v1
+# PACKYAPI_BASE_URL=https://www.packyapi.com/v1
+# MODEL=gpt-4o
 
-# 或使用 Claude：ANTHROPIC_API_KEY=sk-ant-xxx，MODEL=anthropic/claude-3-5-sonnet-20241022
+# 官方 Claude：ANTHROPIC_API_KEY=sk-ant-xxx，MODEL=anthropic/claude-3-5-sonnet-20241022
 
 # Firecrawl（https://firecrawl.dev）
 FIRECRAWL_API_KEY=fc-your-key

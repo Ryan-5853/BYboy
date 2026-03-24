@@ -80,8 +80,11 @@ class TextToolCrewAgentExecutor(CrewAgentExecutor):
         if not self.original_tools:
             return self._invoke_loop_native_no_tools()
 
-        _, available_functions = convert_tools_to_openai_schema(
-            self.original_tools
+        # CrewAI 1.x 返回 (schemas, callables, tool_name_mapping)；父类 _handle_native_tool_calls 依赖 _tool_name_mapping
+        _converted = convert_tools_to_openai_schema(self.original_tools)
+        available_functions = _converted[1]
+        self._tool_name_mapping = (
+            _converted[2] if len(_converted) > 2 else {}
         )
 
         if not any(
